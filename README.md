@@ -35,7 +35,7 @@ Run notebooks from this folder so that `tpose_data.py` and `forecast_utils.py` c
 
 ## tiw_controls
 
-The model output is reduced to small cache files in `/data/SO3/edavenport/tiw-controls/cache`, and the figures are plotted from that cache:
+The model output is reduced to small cache files, and the figures are plotted from that cache:
 
 ```
 cd tiw_controls
@@ -47,11 +47,4 @@ python error_profiles.py           # plot from the cache
 
 ## Data
 
-- Model grid: `/data/SO6/TPOSE_diags/tpose6/grid_6/`
-- TPOSE-noVel: `/data/SO6/TPOSE_diags/tpose6/` and `/data/SO3/averdy/TPOSE6/`
-- TPOSE-Vel, its prior and forecasts: `/data/SO3/edavenport/tpose6/{diags,forecasts}/`
-- Observations:
-  - TAO/TRITON: `/data/SO3/edavenport/{TAO_2012to2016_daily,tpose6/tao_profiles}/`
-  - Assimilated profiles, SST and SSH: `/data/SO6/TPOSE/constraints/`
-- AVISO and the TAO climatology: `~/analysis/vel-assim-manuscript/forecasts/{aviso_data,tao_data}/`
-- GLORYS and HYCOM: `/data/SO3/edavenport/tpose6/{glorys_data,hycom_data}/`
+This analysis requires downloads of the following for sep 1 2012 - jun 30 2013: TAO/TRITON ADCP and CUR data, HYCOM/NCODA 1/12 Reanalysis, AVISO, GLORYS, TPOSE-Vel and TPOSE-noVel (TPOSE6).
