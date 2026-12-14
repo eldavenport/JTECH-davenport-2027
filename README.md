@@ -6,7 +6,7 @@ TPOSE-Vel output is available from https://ecco.ucsd.edu/tpose.html. Every path 
 
 ## Environment
 
-Use the `tpose` conda environment (`~/miniforge3/envs/tpose`). It needs xarray, xmitgcm, xgcm, gsw, cmocean, seaborn, scipy and `mitgcm_assim` (costfunction reader, `~/analysis/mitgcm-assim`).
+Use the `tpose` conda environment. It needs xarray, xmitgcm, xgcm, gsw, cmocean, seaborn, scipy and `mitgcm_assim` (see https://github.com/eldavenport/mitgcm-assim).
 
 Run notebooks from this folder so that `tpose_data.py` and `forecast_utils.py` can be imported.
 
