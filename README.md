@@ -1,5 +1,7 @@
 # TPOSE-Vel manuscript figures
 
+[![DOI](https://zenodo.org/badge/github/1496981704.svg)](https://doi.org/10.5281/zenodo.25214811)
+
 This folder holds the code for every figure in the TPOSE-Vel velocity-assimilation manuscript. Each script or notebook writes its PNG to `figs/`.
 
 TPOSE-Vel output is available from https://ecco.ucsd.edu/tpose.html. Every path in the code that points to a local copy is marked `# from TPOSE Vel https://ecco.ucsd.edu/tpose.html`.
