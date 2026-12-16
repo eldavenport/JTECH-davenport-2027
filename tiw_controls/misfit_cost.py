@@ -1,6 +1,6 @@
 """Normalized cost (chi^2 per observation) of TPOSE-noVel and TPOSE-Vel, all four windows,
 split into equatorial (|lat| <= 5) and off-equatorial (5 < |lat| <= 17) observations.
-Figure: misfit_cost_allwindows_byregion_noCTD.png
+Figure: misfit_cost_allwindows_byregion.png
 
 chi^2/obs = sum_i w_i (o_i - m_i)^2 / N, w = 1/sigma^2 (profiles: prof_*weight; SST/SSH: ECCO error
 grids). Each solution is scored against the dataset it assimilated (_keep_row).
@@ -39,7 +39,6 @@ def _tao(stem):                         # 2012 files carry _v2; 2013 are plain
 PROFILE_PRODUCTS = [   # one entry per obs file
     dict(group='Argo', vars=['T', 'S'], path=lambda y: f'{_C}/USGO_TP_{y}_PFL_D_w.nc', names={'T': 'Argo T', 'S': 'Argo S'}),
     dict(group='TAO', vars=['T', 'S'], path=lambda y: f'{_TAO}/TAO_WO_{y}_CTD_daily_ED.nc', names={'T': 'TAO T', 'S': 'TAO S'}),
-    dict(group='CTD', vars=['T', 'S'], path=lambda y: f'{_C}/WOD_TP_{y}_CTD_OSD_w.nc', names={'T': 'WOD CTD T', 'S': 'WOD CTD S'}),
     dict(group='XBT', vars=['T'], path=lambda y: f'{_C}/WOD_TP_{y}_XBT_w.nc', names={'T': 'WOD XBT T'}),
     dict(group='XBT', vars=['T'], path=lambda y: f'{_C}/SIO_TP_{y}_XBT_w.nc', names={'T': 'SIO XBT T'}),
     dict(group='TAO', vars=['U', 'V'], path=_tao('ADCP'), names={'U': 'TAO ADCP U', 'V': 'TAO ADCP V'}),
@@ -95,7 +94,7 @@ def _sample(prep, obs):
 
 
 def _good_profiles(obs):
-    """Drop whole casts with any valid S < 28 psu (corrupted WOD-CTD warm-pool casts, 2013)."""
+    """Drop whole casts with any S < 28 psu."""
     if 'prof_S' not in obs:
         return np.ones(obs['lat'].size, bool)
     S, w = obs['prof_S'].values, obs['prof_Sweight'].values
@@ -198,7 +197,7 @@ REGION_STYLE = {'total': dict(alpha=1.0, linewidth=0.4, edgecolor='black'),
 
 
 def _keep_row(solution, product):
-    """SIO XBTs were assimilated only by TPOSE-Vel, so noVel is scored on WOD XBTs alone."""
+    """Product is called SIO XBT in TPOSE-Vel, and WOD XBT in TPOSE-noVel"""
     return not (product == 'SIO XBT T' and solution == 'noVel')
 
 
@@ -256,7 +255,7 @@ def plot():
     lax = fig.add_subplot(gs[0, 3])
     lax.axis('off')
     lax.legend(handles=handles, loc='center', frameon=False, fontsize=12, labelspacing=0.55)
-    out = f'{c.FIGS}/misfit_cost_allwindows_byregion_noCTD.png'
+    out = f'{c.FIGS}/misfit_cost_allwindows_byregion.png'
     fig.savefig(out, dpi=150, bbox_inches='tight')
     print('wrote', out)
 
